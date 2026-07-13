@@ -3,24 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movement OS | KIN-014 Week 3</title>
+    <title>Movement OS | KIN-014 Week 3 (Weight-Loaded)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ffffff; -webkit-font-smoothing: antialiased; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #050505; }
         ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
         .phase-content { display: none; }
         .phase-content.active { display: block; animation: fadeIn 0.3s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .clock-display { font-family: 'Courier New', Courier, monospace; letter-spacing: 0.1em; }
+        
         .ra-module { display: none; }
-        body.ra-active .ra-module { display: block; animation: fadeIn 0.3s ease-in; }
-        .ra-toggle-btn.active { background-color: #1e3a8a; border-color: #3b82f6; color: #ffffff; }
-        input[type="checkbox"] { appearance: none; background-color: #050505; margin: 0; border: 1px solid #333333; display: grid; place-content: center; width: 1.25em; height: 1.25em; }
-        input[type="checkbox"]::before { content: ""; width: 0.65em; height: 0.65em; transform: scale(0); transition: 120ms transform ease-in-out; background-color: white; transform-origin: center; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+        body.ra-active .ra-module { 
+            display: block; 
+            animation: fadeIn 0.3s ease-in;
+        }
+        .ra-toggle-btn.active {
+            background-color: #1e3a8a; 
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+        
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: #050505;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.25em;
+            height: 1.25em;
+            border: 1px solid #333333;
+            display: grid;
+            place-content: center;
+            border-radius: 0;
+        }
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em white;
+            background-color: white;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
         input[type="checkbox"]:checked::before { transform: scale(1); }
     </style>
 </head>
@@ -29,7 +74,7 @@
     <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-8 flex flex-col overflow-y-auto">
         <div class="mb-8">
             <p class="text-xs tracking-widest text-gray-500 font-bold uppercase mb-2">Protocol</p>
-            <h1 class="text-2xl text-white">KIN-014_W3</h1>
+            <h1 class="text-2xl text-white">KIN-014_P5_W3</h1>
             <p class="text-sm text-gray-400 mt-2">Slider Crucible (Weight-Loaded)</p>
         </div>
 
@@ -37,55 +82,286 @@
             <h3 class="text-xs uppercase tracking-widest text-gray-500 mb-4">Flow Clock</h3>
             <div id="timerDisplay" class="clock-display text-4xl text-white mb-6 text-center">00:00</div>
             <div class="flex space-x-4">
-                <button id="startBtn" onclick="toggleTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] py-2 text-sm font-semibold tracking-wide">START</button>
-                <button onclick="resetTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] py-2 text-sm font-semibold tracking-wide text-gray-500">RESET</button>
+                <button id="startBtn" onclick="toggleTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] transition-colors py-2 text-sm font-semibold tracking-wide">START</button>
+                <button onclick="resetTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] transition-colors py-2 text-sm font-semibold tracking-wide text-gray-500">RESET</button>
             </div>
         </div>
 
         <div class="mb-8 border border-[#333333] p-6 bg-[#0a0a0a]">
-            <button id="raToggleBtn" onclick="toggleRA()" class="ra-toggle-btn w-full border border-[#333333] bg-[#111111] py-3 text-sm font-semibold tracking-wide text-gray-400">[ ] RA OVERRIDE</button>
+            <h3 class="text-xs uppercase tracking-widest text-gray-500 mb-4">Medical Overrides</h3>
+            <button id="raToggleBtn" onclick="toggleRA()" class="ra-toggle-btn w-full border border-[#333333] bg-[#111111] transition-colors py-3 text-sm font-semibold tracking-wide text-gray-400">
+                [ ] RA OVERRIDE
+            </button>
         </div>
 
         <nav class="flex-1 space-y-4" id="nav-menu">
-            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111] active-nav"><span class="text-xs text-gray-500 block mb-1">Deep Torque</span><span class="font-semibold tracking-wide">1. Primer</span></button>
+            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111] hover:border-gray-500 transition-colors active-nav">
+                <span class="text-xs text-gray-500 block mb-1">0:00 - 10:00</span>
+                <span class="font-semibold tracking-wide">1. Primer (Sagittal Torque)</span>
+            </button>
+            <button onclick="switchPhase('anchor')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">10:00 - 25:00</span>
+                <span class="font-semibold tracking-wide">2. Anchor (Coronal Load)</span>
+            </button>
+            <button onclick="switchPhase('crucible')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">25:00 - 40:00</span>
+                <span class="font-semibold tracking-wide">3. Crucible (Renegade Torque)</span>
+            </button>
+            <button onclick="switchPhase('unwind')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">40:00 - 50:00</span>
+                <span class="font-semibold tracking-wide">4. Unwind (Fascial Decompression)</span>
+            </button>
         </nav>
     </aside>
 
     <main class="flex-1 bg-[#050505] p-8 md:p-16 overflow-y-auto" id="content-area">
         
+        <!-- PHASE 1: PRIMER -->
         <div id="primer" class="phase-content active">
             <div class="flex justify-between items-start mb-12">
-                <div><h2 class="text-4xl mb-2">1. The Anchor (Deep Load)</h2><p class="text-gray-400 uppercase tracking-widest text-sm">DB Loaded Lateral Slider Lunge</p></div>
-                <div class="border border-[#333333] px-6 py-3 bg-[#111111] text-right"><span class="text-xs text-gray-500 uppercase tracking-widest block mb-1">Tools</span><span class="font-semibold text-white">2 Sliders, Heavy DBs</span></div>
+                <div>
+                    <h2 class="text-4xl mb-2">The Primer (Sagittal Torque)</h2>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">DB Loaded Reverse Slider Lunge</p>
+                </div>
+                <div class="border border-[#333333] px-6 py-3 bg-[#111111] text-right">
+                    <span class="text-xs text-gray-500 uppercase tracking-widest block mb-1">Tools Required</span>
+                    <span class="font-semibold text-white">1 Slider, Heavy DBs</span>
+                </div>
             </div>
             
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
                 <div class="bg-[#111111] border border-[#333333] p-8">
-                    <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">The Execution</h3>
-                    <ul class="space-y-4 text-gray-300">
-                        <li class="flex items-start gap-4"><input type="checkbox" class="shrink-0 mt-1 cursor-pointer"><span>Hold heavy DBs suitcase style. One foot on slider.</span></li>
-                        <li class="flex items-start gap-4"><input type="checkbox" class="shrink-0 mt-1 cursor-pointer"><span>Slide laterally (Side Lunge), absorbing the deep weight.</span></li>
-                        <li class="flex items-start gap-4"><input type="checkbox" class="shrink-0 mt-1 cursor-pointer"><span>Drive through the stable heel to drag the slider back. Friction + Weight creates extreme adductor load.</span></li>
+                    <h3 class="text-xl mb-6 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Hold heavy DBs suitcase style. One foot centered firmly on slider.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Slide foot backward into a deep lunge. The dead weight accelerates the eccentric phase. Control it.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Drive through the grounded heel. Drag the slider forward against floor friction.</span>
+                        </li>
                     </ul>
                 </div>
-                <div class="space-y-4">
-                    <div class="bg-[#111111] border border-[#333333] p-6">
-                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
-                        <p class="text-gray-200 italic font-light">"Carve a line into the floor with the slider as you pull it back to home base."</p>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200"><strong>Deep Longitudinal Line.</strong> The DBs create immense downward gravitational pull. The torso must remain perfectly vertical; do not hinge forward to save the quads.</p>
                     </div>
-                    <div class="border border-red-900/50 bg-[#110505] p-6 border-l-4 border-l-red-500">
-                        <h3 class="text-red-500 font-bold uppercase tracking-widest text-xs mb-2">Safety Gate</h3>
-                        <p class="text-red-200 text-sm">The sliding leg bearing the weight and buckling the knee inwards.</p>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"You are an elevator moving straight down the shaft. Drag the floor with you on the way up."</p>
                     </div>
                 </div>
             </div>
 
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Drop the dumbbells and perform strictly bodyweight. The friction of the slider is a baseline tax itself.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Client's chest collapsing onto their front knee because their posterior chain cannot support the dead weight.</p>
+            </div>
+
             <div class="ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-8 mt-8 border-l-4 border-l-[#3b82f6]">
-                <h3 class="text-[#3b82f6] font-bold uppercase tracking-widest text-sm mb-4">RA OVERRIDE</h3>
+                <h3 class="text-[#3b82f6] font-bold uppercase tracking-widest text-sm mb-4">RA OVERRIDE: PRIMER</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <span class="text-xs text-gray-400 uppercase tracking-widest block mb-1">Execution Mod</span>
-                        <p class="text-gray-200 text-sm">Drop the dumbbells completely. Use bodyweight only. The lateral friction on the knee is already high without adding DB load.</p>
+                        <p class="text-gray-200 text-sm">Remove dumbbells to protect finger grip strength. Remove sliders to prevent joint shear. Execute static bodyweight split squats holding a stable surface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2: ANCHOR -->
+        <div id="anchor" class="phase-content">
+            <div class="flex justify-between items-start mb-12">
+                <div>
+                    <h2 class="text-4xl mb-2">The Anchor (Coronal Load)</h2>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Goblet Loaded Lateral Slider Lunge</p>
+                </div>
+                <div class="border border-[#333333] px-6 py-3 bg-[#111111] text-right">
+                    <span class="text-xs text-gray-500 uppercase tracking-widest block mb-1">Tools Required</span>
+                    <span class="font-semibold text-white">1 Slider, 1 Heavy DB</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-6 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Hold 1 Heavy DB in Goblet position (chest height). Outside foot on slider.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Slide foot directly laterally, sinking into a single-leg squat on the standing leg.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Drive through the grounded heel. Squeeze adductor magnus to scrape the slider back to midline.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200"><strong>Lateral Line taxation.</strong> Without the band pulling them back (like Week 2), the client is 100% responsible for closing the coronal gap under heavy load.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Carve a deep groove into the floor with the slider as you pull it home."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Progression:</span> Slow the eccentric slide out to 4 seconds, maximizing adductor length under tension.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">The knee of the stabilizing leg collapsing violently inward (valgus collapse) under the weight of the dumbbell.</p>
+            </div>
+
+            <div class="ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-8 mt-8 border-l-4 border-l-[#3b82f6]">
+                <h3 class="text-[#3b82f6] font-bold uppercase tracking-widest text-sm mb-4">RA OVERRIDE: ANCHOR</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-widest block mb-1">Execution Mod</span>
+                        <p class="text-gray-200 text-sm">Drop the heavy Goblet DB (reduces spinal/wrist compression). Perform static wide-stance lateral lunges without the slider to eliminate groin tear risk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3: CRUCIBLE -->
+        <div id="crucible" class="phase-content">
+            <div class="flex justify-between items-start mb-12">
+                <div>
+                    <h2 class="text-4xl mb-2">The Crucible (Renegade Torque)</h2>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Slider Plank to Offset DB Row</p>
+                </div>
+                <div class="border border-[#333333] px-6 py-3 bg-[#111111] text-right">
+                    <span class="text-xs text-gray-500 uppercase tracking-widest block mb-1">Tools Required</span>
+                    <span class="font-semibold text-white">2 Sliders, 2 Medium DBs</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-6 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">High plank position. Hands gripping DB handles. Both feet on sliders. Wide stance.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Row the right DB to the hip. The sliders will actively attempt to slide backward/laterally.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Clamp the core down to freeze the sliders in place. Return DB to floor, alternate sides.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200"><strong>Spiral Line Anti-Rotation.</strong> The sliders turn a standard plank into a frictionless surface. If the obliques fail, the feet will slide out from under the client during the row.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Drive your toes into the sliders like you are gripping ice with cleats. Do not let them drift."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Drop the knees to the sliders (short lever) to maintain the friction instability with 50% less load.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Hips rotating entirely toward the ceiling during the row, indicating complete failure of the anterior core anchor.</p>
+            </div>
+
+            <div class="ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-8 mt-8 border-l-4 border-l-[#3b82f6]">
+                <h3 class="text-[#3b82f6] font-bold uppercase tracking-widest text-sm mb-4">RA OVERRIDE: CRUCIBLE</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-widest block mb-1">Execution Mod</span>
+                        <p class="text-gray-200 text-sm">Gripping DBs in a plank destroys inflamed wrists. Stand up. Perform alternating banded rows or cable rows to work the spiral line.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 4: UNWIND -->
+        <div id="unwind" class="phase-content">
+            <div class="flex justify-between items-start mb-12">
+                <div>
+                    <h2 class="text-4xl mb-2">The Integration (Fascial Decompression)</h2>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Weighted Slider "Child's Pose" Reach</p>
+                </div>
+                <div class="border border-[#333333] px-6 py-3 bg-[#111111] text-right">
+                    <span class="text-xs text-gray-500 uppercase tracking-widest block mb-1">Tools Required</span>
+                    <span class="font-semibold text-white">1 Slider, 1 Light DB</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-6 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Kneeling on mat (hips to heels). Place light DB on top of the slider. One hand rests on DB.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Glide the slider forward and slightly across the midline. The weight of the DB anchors the hand down.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <input type="checkbox" class="mt-1 shrink-0 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed block">Actively pull the lat and QL to draw the heavy slider back to the knee.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200"><strong>Deep Lat/QL traction.</strong> The weight of the DB provides a passive anchor, allowing gravity to stretch the lateral fascia before actively pulling back.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Melt your armpit toward the floor, letting the weight pull the tension out of your ribs."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Lifting the hips completely off the heels to push the slider further, ruining the fascial anchor point.</p>
+            </div>
+
+            <div class="ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-8 mt-8 border-l-4 border-l-[#3b82f6]">
+                <h3 class="text-[#3b82f6] font-bold uppercase tracking-widest text-sm mb-4">RA OVERRIDE: INTEGRATION</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-widest block mb-1">Execution Mod</span>
+                        <p class="text-gray-200 text-sm">Remove the DB from the slider to prevent gripping strain. Perform a standard, unweighted Child's Pose reach.</p>
                     </div>
                 </div>
             </div>
@@ -94,12 +370,67 @@
     </main>
 
     <script>
-        function switchPhase(phaseId) { document.querySelectorAll('.phase-content').forEach(el => el.classList.remove('active')); document.getElementById(phaseId).classList.add('active'); document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-[#111111]')); event.currentTarget.classList.add('bg-[#111111]'); }
-        let isRaActive = false; function toggleRA() { const btn = document.getElementById('raToggleBtn'); isRaActive = !isRaActive; if(isRaActive) { document.body.classList.add('ra-active'); btn.classList.add('active'); btn.innerText = '[X] RA OVERRIDE ACTIVE'; } else { document.body.classList.remove('ra-active'); btn.classList.remove('active'); btn.innerText = '[ ] RA OVERRIDE'; } }
-        let timerInterval; let seconds = 0; let isRunning = false;
-        function updateDisplay() { const mins = Math.floor(seconds / 60).toString().padStart(2, '0'); const secs = (seconds % 60).toString().padStart(2, '0'); document.getElementById('timerDisplay').innerText = `${mins}:${secs}`; }
-        function toggleTimer() { const btn = document.getElementById('startBtn'); if (isRunning) { clearInterval(timerInterval); btn.innerText = 'RESUME'; btn.classList.replace('text-red-500', 'text-white'); } else { timerInterval = setInterval(() => { seconds++; updateDisplay(); }, 1000); btn.innerText = 'PAUSE'; btn.classList.add('text-red-500'); } isRunning = !isRunning; }
-        function resetTimer() { clearInterval(timerInterval); seconds = 0; isRunning = false; updateDisplay(); const btn = document.getElementById('startBtn'); btn.innerText = 'START'; btn.classList.remove('text-red-500'); btn.classList.add('text-white'); }
+        function switchPhase(phaseId) {
+            document.querySelectorAll('.phase-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(phaseId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-[#111111]'));
+            event.currentTarget.classList.add('bg-[#111111]');
+        }
+
+        let isRaActive = false;
+        function toggleRA() {
+            const btn = document.getElementById('raToggleBtn');
+            isRaActive = !isRaActive;
+            
+            if(isRaActive) {
+                document.body.classList.add('ra-active');
+                btn.classList.add('active');
+                btn.innerText = '[X] RA OVERRIDE ACTIVE';
+            } else {
+                document.body.classList.remove('ra-active');
+                btn.classList.remove('active');
+                btn.innerText = '[ ] RA OVERRIDE';
+            }
+        }
+
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+
+        function updateDisplay() {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = 'RESUME';
+                btn.classList.replace('text-red-500', 'text-white');
+            } else {
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    updateDisplay();
+                }, 1000);
+                btn.innerText = 'PAUSE';
+                btn.classList.add('text-red-500');
+            }
+            isRunning = !isRunning;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            seconds = 0;
+            isRunning = false;
+            updateDisplay();
+            const btn = document.getElementById('startBtn');
+            btn.innerText = 'START';
+            btn.classList.remove('text-red-500');
+            btn.classList.add('text-white');
+        }
     </script>
 </body>
 </html>
